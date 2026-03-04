@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Caren Anyango Medical Supplements</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI, sans-serif;
+background:#f4f9fd;
+}
+
+/* HEADER */
+header{
+background:linear-gradient(to right,#0066cc,#00aaff);
+color:white;
+padding:20px;
+text-align:center;
+}
+
+header img{
+width:80px;
+}
+
+/* NAV */
+nav{
+background:white;
+padding:15px;
+text-align:center;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+nav input, nav select{
+padding:8px;
+margin:5px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+/* PRODUCTS GRID */
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.product-card{
+background:white;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+overflow:hidden;
+transition:0.3s;
+}
+
+.product-card:hover{
+transform:translateY(-8px);
+}
+
+.product-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.product-info{
+padding:20px;
+text-align:center;
+}
+
+.product-info h3{
+color:#0066cc;
+margin-bottom:5px;
+}
+
+.price{
+color:green;
+font-weight:bold;
+}
+
+.btn{
+display:inline-block;
+margin-top:10px;
+padding:10px 15px;
+background:#0066cc;
+color:white;
+border-radius:5px;
+text-decoration:none;
+cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+background:#0066cc;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.disclaimer{
+font-size:12px;
+color:#ddd;
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="images/logo.jpeg">
+<h1>Caren Anyango Medical Supplements</h1>
+<p>Trusted • Certified • Quality Health Products</p>
+</header>
+
+<nav>
+<input type="text" id="search" placeholder="Search product..." onkeyup="searchProduct()">
+
+<select id="category" onchange="filterCategory()">
+<option value="all">All Categories</option>
+<option value="immunity">Immunity</option>
+<option value="vitamins">Vitamins</option>
+<option value="heart">Heart Health</option>
+<option value="digestive">Digestive</option>
+<option value="bone">Bone & Joint</option>
+</select>
+</nav>
+
+<section>
+<div class="products" id="productList">
+
+<!-- PRODUCT TEMPLATE (13 PRODUCTS) -->
+
+<script>
+let phone="254728915523";
+
+let products=[
+{name:"IMMUNE COLON DETOX",price:"3,000",img:"product1.jpeg",cat:"immunity"},
+{name:"SUPER FOCUS",price:"4,500",img:"product2.jpeg",cat:"vitamins"},
+{name:"MUSCLE-BONE CARE",price:"3,500",img:"product3.jpeg",cat:"immunity"},
+{name:"RESVERATROL",price:"3,000",img:"product4.jpeg",cat:"bone"},
+{name:"SUPER OMEGA-3",price:"4,000",img:"product5.jpeg",cat:"vitamins"},
+{name:"HAIR SKIN % NAILS",price:"3,000",img:"product6.jpeg",cat:"immunity"},
+{name:"ANTRO-T",price:"3,000",img:"product7.jpeg",cat:"bone"},
+{name:"TRIMTONE ENHANCER",price:"4,500",img:"product8.jpeg",cat:"digestive"},
+{name:"LIVER CARE",price:"4,300",img:"product9.jpeg",cat:"heart"},
+{name:"ANDRO-BREW CAPPUCCINO",price:"3,500",img:"product10.jpeg",cat:"digestive"},
+{name:"IMMUNIKIDS GUMMIES",price:"4,000",img:"product11.jpeg",cat:"heart"},
+{name:"JOINT FLEX",price:"5,000",img:"product12.jpeg",cat:"vitamins"},
+{name:"TOTAL VITALITY BLEND",price:"5,000",img:"product13.jpeg",cat:"immunity"}
+];
+
+function displayProducts(list){
+let container=document.getElementById("productList");
+container.innerHTML="";
+list.forEach(p=>{
+container.innerHTML+=`
+<div class="product-card" data-name="${p.name}" data-cat="${p.cat}">
+<img src="images/${p.img}">
+<div class="product-info">
+<h3>${p.name}</h3>
+<p class="price">Ksh ${p.price}</p>
+<a class="btn" href="https://wa.me/${phone}?text=Hello%20I%20want%20to%20order%20${p.name}">
+Order via WhatsApp
+</a>
+</div>
+</div>
+`;
+});
+}
+
+function searchProduct(){
+let value=document.getElementById("search").value.toLowerCase();
+let filtered=products.filter(p=>p.name.toLowerCase().includes(value));
+displayProducts(filtered);
+}
+
+function filterCategory(){
+let cat=document.getElementById("category").value;
+if(cat==="all"){displayProducts(products);}
+else{
+let filtered=products.filter(p=>p.cat===cat);
+displayProducts(filtered);
+}
+}
+
+displayProducts(products);
+</script>
+
+</div>
+</section>
+
+<footer>
+<p>📞 Contact: 0728915523</p>
+<p>📍 Location: Kisumu, Kenya</p>
+<p class="disclaimer">
+Disclaimer: These supplements are not intended to diagnose, treat, cure, or prevent any disease. Consult a healthcare professional before use.
+</p>
+<p>© 2026 Caren Anyango Medical Supplements</p>
+</footer>
+
+</body>
+</html>
